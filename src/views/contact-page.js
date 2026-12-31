@@ -1,153 +1,80 @@
 import React, { Fragment } from 'react'
-
+import { useLocation } from 'react-router-dom'
 import { Helmet } from 'react-helmet'
 
-import Navbar from '../components/navbar2'
-import ContactBanner from '../components/contact-banner'
+import Navbar from '../components/site-navigation'
 import ContactForm from '../components/contact-form'
-import Contact3 from '../components/contact3'
-import Map from '../components/map'
+import ContactMethods from '../components/contact-methods'
+import StudioMap from '../components/studio-map'
 import Footer from '../components/footer'
 import './contact-page.css'
 
-const ContactPage = (props) => {
+const ContactPage = () => {
+  const location = useLocation()
+  const requestedLesson = new URLSearchParams(location.search).get('lesson')
+  const initialMessage = requestedLesson
+    ? `Hello, I’d like to enquire about the private lesson available on ${requestedLesson}. Please let me know if this slot is still available.`
+    : ''
+
   return (
-    <div className="contact-page-container">
-      <Helmet>
-        <title>ContactPage - Harmony Steps</title>
-        <meta name="description" content="HarmonySteps" />
-        <meta property="og:title" content="ContactPage - Harmony Steps " />
-        <meta property="og:description" content="HarmonySteps" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Beau+Rivage&family=Great+Vibes&family=Playwrite+CU&family=Rubik+Mono+One&family=Sacramento&display=swap" rel="stylesheet" />
-        
-      </Helmet>
-      <Navbar rootClassName="navbar-root-class-name2"></Navbar>
-      {/* <ContactBanner
-        action1="Explore Classes"
-        content1="Empowering performers through precision, technique, and artistry"
-        rootClassName="contact-banner-root-class-name"
-      ></ContactBanner> */}
-      <ContactForm
-        action={
-          <Fragment>
-            <span className="contact-page-text thq-body-small">Submit</span>
-          </Fragment>
-        }
-        content2={
-          <Fragment>
-            <span className="contact-page-text01 thq-body-small">
-              Get in touch with us today!
-            </span>
-          </Fragment>
-        }
-        heading1={
-          <Fragment>
-            <h2 className="contact-page-text02 thq-heading-2">Contact us</h2>
-          </Fragment>
-        }
-        imageSrc="/31cb33ed-0712-40b2-a01b-aea3ee7b091c-700w.jpg"
-        rootClassName="contact-form-root-class-name"
-      ></ContactForm>
-      <Contact3
-        email1={
-          <Fragment>
-            <a
-              href="mailto:harmonystepsdance@gmail.com?subject="
-              className="contact-page-link thq-body-small"
-            >
-              harmonystepsdance@gmail.com
-            </a>
-          </Fragment>
-        }
-        phone1={
-          <Fragment>
-            <a
-              href="tel:+447596257102"
-              className="contact-page-link1 thq-body-small"
-            >
-              +44 7909 318 613
-            </a>
-          </Fragment>
-        }
-        address1={
-          <Fragment>
-            <span className="contact-page-text03 thq-body-small">
-              <span>@</span>
-              <a
-                href="https://www.facebook.com/p/Harmony-Steps-Dance-61559516900496/"
-                target="_blank"
-                rel="noreferrer noopener"
-                className="contact-page-link2"
-              >
-                harmonystepsdance
-              </a>
-            </span>
-          </Fragment>
-        }
-        content2={
-          <Fragment>
-            <span className="contact-page-text05 thq-body-small">
-              
-            </span>
-          </Fragment>
-        }
-        content3={
-          <Fragment>
-            <p className="contact-page-text06 thq-body-large">
-              Contact us for more information.
-            </p>
-          </Fragment>
-        }
-        content4={
-          <Fragment>
-            <p className="contact-page-text07 thq-body-large">
-              Join our community and stay connected with fellow dancers!
-            </p>
-          </Fragment>
-        }
-        content5={
-          <Fragment>
-            <p className="contact-page-text08 thq-body-large">
-              Follow us on social media
-            </p>
-          </Fragment>
-        }
-        heading1={
-          <Fragment>
-            <h2 className="contact-page-text09 thq-heading-2">Get in Contact with us today!</h2>
-          </Fragment>
-        }
-        rootClassName="contact3-root-class-name"
-      ></Contact3>
-      <Map
-        content1={
-          <Fragment>
-            <p className="contact-page-text10 thq-body-large">
-              <span>
-                Feel free to reach out to us for any inquiries or to register
-                for classes.
-              </span>
-              <span>
-                <span
-                  dangerouslySetInnerHTML={{
-                    __html: ' ',
-                  }}
-                />
-              </span>
-            </p>
-          </Fragment>
-        }
-        heading1={
-          <Fragment>
-            <h2 className="contact-page-text13 thq-heading-2">Find Us</h2>
-          </Fragment>
-        }
-        rootClassName="map-root-class-name"
-      ></Map>
-      <Footer rootClassName="footer-root-class-name1"></Footer>
-    </div>
+  <div className="contact-page-container">
+    <Helmet>
+      <title>Contact | Harmony Steps</title>
+      <meta name="description" content="Contact Harmony Steps Dance Company in Eastbourne about classes, performances and getting started." />
+      <meta property="og:title" content="Contact | Harmony Steps" />
+      <meta property="og:description" content="Get in touch with Harmony Steps in Eastbourne." />
+    </Helmet>
+    <Navbar rootClassName="navbar-root-class-name2" />
+
+    <main className="contact-page-main">
+      <section className="contact-page-form-panel" aria-labelledby="contact-page-title">
+        <div className="contact-page-intro">
+          <p>We’d love to hear from you</p>
+          <h1 id="contact-page-title">Contact us</h1>
+          <span>Questions about classes, getting started or finding the right fit? Send us a message and we’ll help you take the next step.</span>
+        </div>
+        <ContactForm
+          action={<span>Send message</span>}
+          content2={<span>We’re here to help</span>}
+          heading1={<h2>Send us a message</h2>}
+          imageAlt=""
+          imageSrc="/cheerleading-1400w.webp"
+          initialMessage={initialMessage}
+          rootClassName="contact-form-root-class-name"
+        />
+      </section>
+
+      <aside className="contact-page-map-panel" aria-label="Harmony Steps location in Eastbourne">
+        <div className="contact-page-map-accent" aria-hidden="true"></div>
+        <StudioMap
+          content1={<p>Our studio is in Eastbourne. Contact us if you need directions before your visit.</p>}
+          heading1={<h2>Find us</h2>}
+          rootClassName="map-root-class-name"
+        />
+        <p className="contact-page-map-caption">Eastbourne, East Sussex</p>
+      </aside>
+    </main>
+
+    <ContactMethods
+      email1={<a href="mailto:harmonystepsdance@gmail.com" className="contact-page-link">harmonystepsdance@gmail.com</a>}
+      phone1={<a href="tel:+447909318613" className="contact-page-link1">+44 7909 318 613</a>}
+      address1={
+        <Fragment>
+          <a href="https://www.instagram.com/harmonystepsdance/" target="_blank" rel="noreferrer noopener" className="contact-page-link2">Instagram</a>
+          <span aria-hidden="true"> · </span>
+          <a href="https://www.facebook.com/p/Harmony-Steps-Dance-61559516900496/" target="_blank" rel="noreferrer noopener" className="contact-page-link2">Facebook</a>
+        </Fragment>
+      }
+      content2={<span>Direct contact details</span>}
+      content3={<p>For class enquiries and general questions.</p>}
+      content4={<p>Call us if you’d prefer to speak with someone.</p>}
+      content5={<p>Follow the studio for news and updates.</p>}
+      heading1={<h2>Prefer to contact us directly?</h2>}
+      rootClassName="contact-methods-root-class-name"
+    />
+
+    <Footer rootClassName="footer-root-class-name1" />
+  </div>
   )
 }
 

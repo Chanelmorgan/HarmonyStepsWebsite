@@ -1,0 +1,200 @@
+/* Base styles */
+.teacher-profile-layout349 {
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  align-items: center;
+  flex-direction: column;
+  background-color: var(--dl-color-theme-secondary1);
+  padding: 20px; /* Padding for spacing */
+  box-sizing: border-box; /* Includes padding in width/height calculations */
+  text-align: left; /* Align text to the left */
+  margin: 0 auto; /* Center the layout horizontally */
+}
+
+/* Cleaner teacher profile presentation */
+.teacher-profile-layout349 {
+  width: 100%;
+  padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 4vw, 3.5rem);
+  background: #fbf8fb;
+}
+.teacher-profile-max-width {
+  max-width: 1120px;
+  gap: clamp(2rem, 6vw, 5.5rem);
+  flex-wrap: nowrap;
+}
+.teacher-profile-image-container {
+  flex: 0 1 430px;
+  height: clamp(300px, 38vw, 440px);
+  padding: 0;
+  border-radius: 24px;
+  background: #eee8f3;
+}
+.teacher-profile-placeholder-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 24px;
+}
+.teacher-profile-content { flex: 1 1 480px; max-width: 560px; padding: 0; }
+.teacher-profile-section-title { align-items: flex-start; gap: 1rem; }
+.teacher-profile-section-title h2,
+.teacher-profile-section-title h3 { margin: 0; }
+.teacher-profile-text2 {
+  padding: 0;
+  color: #252251;
+  font-family: 'Fjalla One', sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+.teacher-profile-content1 { align-items: flex-start; gap: 0; }
+.teacher-profile-content1 p,
+.teacher-profile-text3 {
+  margin: 0;
+  padding: 0;
+  color: #514f62;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+@media(max-width: 767px) {
+  .teacher-profile-layout349 { padding: 2rem 1.25rem 3rem; }
+  .teacher-profile-max-width { gap: 1.5rem; flex-direction: column; align-items: stretch; }
+  .teacher-profile-image-container { flex: initial; width: 100%; height: min(72vw, 380px); }
+  .teacher-profile-content { flex: initial; max-width: none; }
+  .teacher-profile-section-title, .teacher-profile-content1 { align-items: flex-start; padding: 0; }
+}
+
+.teacher-profile-max-width {
+  gap: var(--dl-space-space-fiveunits);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap; /* Allows wrapping of items */
+  width: 100%; /* Full width for responsiveness */
+  max-width: 1200px; /* Max width for larger screens */
+  margin: 0 auto; /* Centers the container */
+}
+
+.teacher-profile-image-container {
+  flex: 1;
+  display: flex;
+  position: relative; /* Allows positioning the image inside the container */
+  align-items: center;
+  justify-content: center; /* Center the image horizontally inside the container */
+  width: 100%; /* Full width for responsiveness */
+  max-width: 100%; /* Prevents image from exceeding its container */
+  height: auto; /* Maintains the aspect ratio */
+  padding-top: 20px; /* Adds padding at the top of the container to create space for the image */
+  border-radius: 15px; /* Rounds the corners of the container */
+  overflow: hidden; /* Ensures that the image respects the rounded corners of the container */
+}
+
+.teacher-profile-placeholder-image {
+  width: 100%; /* Full width for responsiveness */
+  height: auto; /* Maintains the aspect ratio */
+  object-fit: contain; /* Ensures the entire image fits within its container without being cropped */
+  border-radius: 15px; /* Rounds the corners of the image itself (optional) */
+}
+
+.teacher-profile-content {
+  gap: var(--dl-space-space-oneandhalfunits);
+  flex: 1;
+  display: flex;
+  align-items: left; /* Center align items vertically */
+  flex-direction: column;
+  width: 100%; /* Full width for responsiveness */
+  max-width: 600px; /* Max width for better readability */
+  margin: 0 auto; /* Center the content */
+  padding: 10px; /* Padding for better spacing */
+  box-sizing: border-box; /* Includes padding in width/height calculations */
+}
+
+.teacher-profile-section-title,
+.teacher-profile-content1 {
+  gap: var(--dl-space-space-oneandhalfunits);
+  display: flex;
+  align-items: center; /* Center align items vertically */
+  flex-direction: column;
+  width: 100%; /* Full width for responsiveness */
+  max-width: 600px; /* Max width for better readability */
+  margin: 0 auto; /* Center the container */
+}
+
+.teacher-profile-text2,
+.teacher-profile-text3 {
+  display: block; /* Ensure full width block elements */
+  width: 100%; /* Full width for responsiveness */
+  box-sizing: border-box; /* Includes padding and border in width calculations */
+  text-align: left; /* Align text to the left */
+  word-wrap: break-word; /* Allows long words to wrap to the next line */
+  hyphens: auto; /* Automatically adds hyphens for better text wrapping */
+  overflow-wrap: break-word; /* Prevents text overflow */
+  padding: 0 10px; /* Padding to prevent text from cutting off */
+  font-size: clamp(1rem, 2vw + 1rem, 2rem); /* Fluid typography scaling with viewport width */
+}
+
+/* Responsive styles */
+@media(max-width: 1600px) {
+  .teacher-profile-layout349 {
+    background-color: var(--dl-color-custom-neutral-light);
+  }
+  .teacher-profile-content1 {
+    width: 100%; /* Full width for responsiveness */
+    height: auto; /* Adjust height to auto for better scaling */
+  }
+}
+
+@media(max-width: 1200px) {
+  .teacher-profile-placeholder-image {
+    width: 100%; /* Full width for responsiveness */
+    height: auto; /* Adjust height to auto for better scaling */
+  }
+  .teacher-profile-text3 {
+    width: 100%; /* Full width for responsiveness */
+    height: auto; /* Adjust height to auto for better scaling */
+    padding: 0 10px; /* Ensure padding is maintained for small screens */
+  }
+}
+
+@media(max-width: 991px) {
+  .teacher-profile-max-width {
+    gap: var(--dl-space-space-twounits);
+    flex-direction: column;
+  }
+  .teacher-profile-placeholder-image {
+    width: 100%; /* Full width for responsiveness */
+    height: auto; /* Adjust height to auto for better scaling */
+  }
+}
+
+@media(max-width: 767px) {
+  .teacher-profile-layout349 {
+    width: 100%; /* Full width for responsiveness */
+    height: auto; /* Adjust height to auto for better scaling */
+  }
+  .teacher-profile-placeholder-image {
+    width: 100%; /* Full width for responsiveness */
+    height: auto; /* Adjust height to auto for better scaling */
+  }
+  .teacher-profile-section-title,
+  .teacher-profile-text2 {
+    width: 100%; /* Full width for responsiveness */
+    height: auto; /* Adjust height to auto for better scaling */
+    padding: 0 10px; /* Padding to prevent text from cutting off */
+  }
+}
+
+@media(max-width: 479px) {
+  .teacher-profile-layout349 {
+    height: auto; /* Adjust height to auto for better scaling */
+  }
+  .teacher-profile-placeholder-image {
+    width: 100%; /* Full width for responsiveness */
+    height: auto; /* Adjust height to auto for better scaling */
+  }
+  .teacher-profile-section-title {
+    width: 100%; /* Full width for responsiveness */
+    height: auto; /* Adjust height to auto for better scaling */
+    padding: 0 10px; /* Padding to prevent text from cutting off */
+  }
+}

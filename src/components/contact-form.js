@@ -50,15 +50,7 @@ const ContactForm = (props) => {
               )}
             </span>
             <div className="contact-form-content1">
-              <h2>
-                {props.heading1 ?? (
-                  <Fragment>
-                    <h2 className="contact-form-text5 thq-heading-2">
-                      Contact us
-                    </h2>
-                  </Fragment>
-                )}
-              </h2>
+              {props.heading1 ?? <h2 className="contact-form-text5 thq-heading-2">Contact us</h2>}
             </div>
           </div>
           <form className="thq-card" onSubmit={handleSubmit}>
@@ -70,7 +62,7 @@ const ContactForm = (props) => {
                 type="text"
                 id="contact-form-3-name"
                 name="name"
-                placeholder="Name"
+                placeholder="Your name"
                 className="thq-input"
                 required
               />
@@ -84,7 +76,7 @@ const ContactForm = (props) => {
                 id="contact-form-3-email"
                 name="email"
                 required
-                placeholder="Email"
+                placeholder="you@example.com"
                 className="thq-input"
               />
             </div>
@@ -95,10 +87,11 @@ const ContactForm = (props) => {
               <textarea
                 id="contact-form-3-message"
                 name="message"
-                rows="3"
-                placeholder="Enter your message"
+                rows="5"
+                placeholder="How can we help?"
                 className="thq-input"
                 required
+                defaultValue={props.initialMessage}
               ></textarea>
             </div>
             <button type="submit" className="contact-form-button thq-button-filled">
@@ -126,6 +119,7 @@ ContactForm.defaultProps = {
   rootClassName: '',
   content2: undefined,
   imageSrc: 'https://images.unsplash.com/photo-1673890686816-d8ee4c181a70?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTMyMXwwfDF8cmFuZG9tfHx8fHx8fHx8MTcyMzEyMjQ5N3w&ixlib=rb-4.0.3&q=80&w=1080',
+  initialMessage: '',
 };
 
 ContactForm.propTypes = {
@@ -135,6 +129,7 @@ ContactForm.propTypes = {
   rootClassName: PropTypes.string,
   content2: PropTypes.element,
   imageSrc: PropTypes.string,
+  initialMessage: PropTypes.string,
 };
 
 export default ContactForm;

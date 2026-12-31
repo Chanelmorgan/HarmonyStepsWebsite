@@ -1,175 +1,197 @@
-/* General styles */
 .merch-page-container {
   width: 100%;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  align-items: center;  /* Center the content horizontally */
-  justify-content: flex-start;
+  align-items: center;
+  color: #26234d;
+  background: #fbf9fa;
   box-sizing: border-box;
 }
 
-/* Merch Banner */
-.merch-banner-root-class-name {
-  margin-bottom: 30px;
+.merch-page-content {
+  width: min(1240px, calc(100% - 3rem));
+  margin: 2rem auto 4rem;
 }
 
-/* Merchandise Grid Section */
+.merch-page-heading {
+  width: 100%;
+  margin: 1.25rem 0 1.75rem;
+  padding: 0;
+}
+.merch-page-heading h1 {
+  margin: 0;
+  color: #594238;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 300;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+.merch-page-heading p {
+  max-width: 680px;
+  margin: .45rem 0 0;
+  color: #736963;
+  font-size: .95rem;
+  line-height: 1.7;
+}
+
+.merch-page-header {
+  position: relative;
+  display: flex;
+  min-height: 245px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  padding: 2.5rem clamp(1.5rem, 5vw, 4rem);
+  border-radius: 16px;
+  color: #fff;
+  background: #26234d;
+}
+
+.merch-page-header::after {
+  position: absolute;
+  top: -125px;
+  right: 12%;
+  width: 340px;
+  height: 500px;
+  border-radius: 50%;
+  background: #edb1b0;
+  content: '';
+  opacity: .18;
+  transform: rotate(28deg);
+}
+
+.merch-page-header > div { position: relative; z-index: 1; max-width: 700px; }
+.merch-page-eyebrow {
+  display: inline-block;
+  margin-bottom: .65rem;
+  color: #edb1b0;
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.merch-page-header h1 {
+  margin: 0;
+  color: #fff;
+  font-family: 'Fjalla One', sans-serif;
+  font-size: clamp(2.8rem, 6vw, 4.4rem);
+  font-weight: 400;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+
+.merch-page-header p { max-width: 580px; margin: .8rem 0 0; color: rgba(255,255,255,.82); font-size: 1rem; line-height: 1.65; }
+.merch-page-count {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 142px;
+  align-items: center;
+  gap: .75rem;
+  padding: .9rem 1rem;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 12px;
+  background: rgba(255,255,255,.08);
+  backdrop-filter: blur(8px);
+}
+.merch-page-count strong { color: #edb1b0; font-family: 'Fjalla One', sans-serif; font-size: 2.1rem; font-weight: 400; }
+.merch-page-count span { color: rgba(255,255,255,.9); font-size: .75rem; line-height: 1.35; }
+
 .merch-items {
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* 3 items per row by default */
-  gap: 30px;
-  width: 100%;
-  max-width: 1400px; /* Limit max width for larger screens */
-  margin: 40px 0;
-  padding: 0 20px;
-  justify-items: center; /* Center the items */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
 }
 
-.merch-banner-title{
-  color: #23297F;
-}
-
-.merch-banner-subtitle{
-  color: #23297F;
-}
-
-/* Individual Merchandise Item */
 .merch-item {
-  background-color: #fff;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  min-width: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  text-align: center;
-  padding: 30px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  width: 100%;
-  max-width: 350px; /* Max width for each item */
+  border: 1px solid #ebe5ec;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 7px 22px rgba(38,35,77,.055);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.merch-item:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(38,35,77,.12); }
+
+.merch-item-image-wrap {
+  display: grid;
+  height: 245px;
+  place-items: center;
+  overflow: hidden;
+  padding: .7rem;
+  background: #f7f4f7;
 }
 
-.merch-item:hover {
-  transform: translateY(-5px); /* Hover effect */
-  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.15);
-}
-
-/* Merchandise Item Image */
 .merch-item-image {
+  display: block;
   width: 100%;
-  height: 250px; /* Increased height */
-  object-fit: cover;
-  border-radius: 12px;
-  transition: transform 0.3s ease;
+  height: 100%;
+  object-fit: contain;
+  transition: transform .3s ease;
 }
+.merch-item:hover .merch-item-image { transform: scale(1.035); }
 
-.merch-item:hover .merch-item-image {
-  transform: scale(1.05); /* Slight zoom effect on hover */
+.merch-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1rem;
 }
+.merch-item-title { min-height: 2.8em; margin: 0; color: #26234d; font-size: 1rem; font-weight: 800; line-height: 1.4; }
+.merch-item-price { margin: .6rem 0 1rem; color: #8a536f; font-size: 1.05rem; font-weight: 850; }
 
-/* Merchandise Item Title */
-.merch-item-title {
-  font-size: 1.8rem; /* Larger title size */
-  font-weight: 600;
-  margin-top: 20px;
-  color: #333;
-}
-
-/* Merchandise Item Description */
-.merch-item-description {
-  font-size: 1.2rem;
-  color: #666;
-  margin-top: 15px;
-  margin-bottom: 20px;
-  padding: 0 10px;
-}
-
-/* Merchandise Item Price */
-.merch-item-price {
-  font-size: 1.6rem;
-  font-weight: bold;
-  color: var(--dl-color-custom-secondary1);
-  margin-top: 10px;
-}
-
-/* Add to Cart Button */
 .add-to-cart-button {
-  background-color: #f0cec7;
-  color: white;
-  padding: 14px 30px;
-  border: none;
-  border-radius: 30px;
-  cursor: pointer;
-  margin-top: 20px;
-  font-size: 1.2rem;
-  text-transform: uppercase;
-  transition: background-color 0.3s, transform 0.3s;
+  width: 100%;
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  margin-top: auto;
+  padding: .6rem .8rem;
+  border: 1px solid #393365;
+  border-radius: 999px;
+  color: #fff;
+  background: #393365;
+  font-size: .84rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: color .18s ease, background .18s ease;
 }
+.add-to-cart-button:hover { color: #393365; background: #fff; }
+.add-to-cart-button:focus-visible { outline: 3px solid #edb1b0; outline-offset: 3px; }
 
-.add-to-cart-button:hover {
-  background-color: #F1DDD9;
-  transform: scale(1.05); /* Slight zoom effect */
+@media (max-width: 1050px) {
+  .merch-items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-
-.add-to-cart-button:active {
-  transform: scale(0.98); /* Click effect */
+@media (max-width: 740px) {
+  .merch-page-content { width: calc(100% - 1.5rem); margin: 1rem auto 2.5rem; }
+  .merch-page-header { min-height: 0; margin-bottom: 1.25rem; padding: 2rem 1.4rem; }
+  .merch-page-count { display: none; }
+  .merch-items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+  .merch-item { border-radius: 11px; }
+  .merch-item-image-wrap { height: 190px; padding: .45rem; }
+  .merch-item-info { padding: .8rem; }
+  .merch-item-title { min-height: 3.6em; font-size: .9rem; }
+  .merch-item-price { margin: .35rem 0 .75rem; }
+  .add-to-cart-button { min-height: 40px; font-size: .78rem; }
 }
-
-/* Responsive Breakpoints */
-
-/* Tablet to Small Desktop */
-@media (max-width: 1024px) {
-  .merch-items {
-    grid-template-columns: repeat(2, 1fr); /* 2 items per row on tablets and smaller screens */
-  }
-
-  .merch-item {
-    padding: 20px;
-  }
-
-  .merch-item-title {
-    font-size: 1.7rem;
-  }
-
-  .merch-item-description {
-    font-size: 1.1rem;
-  }
-
-  .merch-item-price {
-    font-size: 1.4rem;
-  }
-
-  .add-to-cart-button {
-    font-size: 1.1rem;
-    padding: 12px 25px;
-  }
+@media (max-width: 380px) {
+  .merch-items { grid-template-columns: 1fr; }
+  .merch-item-image-wrap { height: 240px; }
+  .merch-item-title { min-height: 0; font-size: 1rem; }
 }
-
-/* Mobile */
-@media (max-width: 767px) {
-  .merch-items {
-    grid-template-columns: 1fr; /* 1 item per row on mobile */
-    gap: 20px;
-  }
-
-  .merch-item {
-    padding: 15px;
-  }
-
-  .merch-item-title {
-    font-size: 1.6rem;
-  }
-
-  .merch-item-description {
-    font-size: 1rem;
-  }
-
-  .merch-item-price {
-    font-size: 1.3rem;
-  }
-
-  .add-to-cart-button {
-    font-size: 1.1rem;
-    padding: 12px 22px;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .merch-item,
+  .merch-item-image,
+  .add-to-cart-button { transition: none; }
 }

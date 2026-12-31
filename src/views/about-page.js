@@ -2,9 +2,9 @@ import React, { Fragment } from 'react'
 
 import { Helmet } from 'react-helmet'
 
-import Navbar from '../components/navbar2'
+import Navbar from '../components/site-navigation'
 import AboutUsBanner from '../components/about-us-banner'
-import Features17 from '../components/features17'
+import TeacherProfile from '../components/teacher-profile'
 import Reviews from '../components/reviews'
 import Footer from '../components/footer'
 import './about-page.css'
@@ -22,14 +22,14 @@ const AboutPage = (props) => {
         text3="About"
         rootClassName="navbar-root-class-name4"
       ></Navbar>
-      {/* <AboutUsBanner rootClassName="about-us-banner-root-class-name"></AboutUsBanner> */} 
-      <Features17
+      <AboutUsBanner rootClassName="about-us-banner-root-class-name" />
+        <TeacherProfile
         feature1Title={
           <Fragment>
             <h2 className="about-page-text thq-heading-2">Studio Owner</h2>
           </Fragment>
         }
-        rootClassName="features17-root-class-name"
+        rootClassName="teacher-profile-root-class-name"
         feature1Description={
           <Fragment>
             <p className="about-page-text1 thq-body-large">
@@ -40,7 +40,7 @@ Musical theater also holds a special place in my heart. Performing on stage has 
           </Fragment> 
           
         }
-      ></Features17>
+      ></TeacherProfile>
       <Reviews></Reviews>
       <Footer rootClassName="footer-root-class-name4"></Footer>
     </div>

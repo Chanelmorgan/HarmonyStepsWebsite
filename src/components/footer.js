@@ -40,6 +40,7 @@ const Footer = (props) => {
     target="_blank"
     rel="noopener noreferrer"
     className="footer-navlink"
+    aria-label="Harmony Steps on Instagram"
   >
     <svg
       viewBox="0 0 877.7142857142857 1024"
@@ -55,6 +56,7 @@ const Footer = (props) => {
             target="_blank"
             rel="noreferrer noopener"
             className="footer-link"
+            aria-label="Harmony Steps on Facebook"
           >
             <svg
               viewBox="0 0 602.2582857142856 1024"
@@ -77,8 +79,8 @@ Footer.defaultProps = {
   nav52: 'Contact',
   nav55: 'Merch',
   nav32: 'Events',
-  text: '© 2025 Harmony Steps,  developed by Chanel Morgan.',
-  logo: 'Harmony Steps ',
+  text: `© ${new Date().getFullYear()} HSDC, developed by Chanel Morgan.`,
+  logo: 'Harmony Steps Dance Company ',
   rootClassName: '',
 }
 

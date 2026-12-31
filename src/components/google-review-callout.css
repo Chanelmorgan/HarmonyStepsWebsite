@@ -1,0 +1,61 @@
+/* Shared review callout styling. */
+.google-reviews-container {
+  margin: 1rem 0 0;
+  padding: clamp(2.5rem, 6vw, 5rem) 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Center items horizontally */
+  justify-content: center; /* Center items vertically */
+  text-align: center; /* Center text inside the container */
+  background: #f8eef4;
+  width: 100%;
+  min-height: 300px;
+  box-sizing: border-box; /* Include padding in the element's total width and height */
+}
+.google-reviews-copy { max-width: 680px; }
+.google-reviews-eyebrow {
+  margin: 0 0 .65rem;
+  color: #763b77;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.google-reviews-heading {
+  text-decoration: none;
+  font-family: "Fjalla One", sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.2;
+  color: #252251;
+  margin: 0 0 .85rem;
+}
+
+.google-reviews-text {
+  color: #5b5869;
+  font-size: 1rem;
+  line-height: 1.65;
+  margin: 0 0 1.4rem;
+}
+
+.google-reviews-link {
+  font-size: 18px;
+  color: #fff;
+  background: #302c65;
+  text-decoration: none;
+  border: 1px solid #302c65;
+  border-radius: 999px;
+  padding: .85rem 1.25rem;
+  display: inline-block;
+  font-size: .95rem;
+  font-weight: 700;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.google-reviews-link:hover {
+  background-color: #514b8a;
+  border-color: #514b8a;
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) { .google-reviews-link { transition: none; } }

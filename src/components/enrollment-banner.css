@@ -1,0 +1,44 @@
+.enrollment-banner {
+  display: flex;
+  width: min(1240px, calc(100% - 3rem));
+  min-height: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 0 auto 3rem;
+  padding: 1.4rem clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--studio-line);
+  background: var(--studio-soft);
+  box-sizing: border-box;
+}
+.enrollment-banner-title {
+  margin: 0;
+  color: #594238;
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+  font-weight: 300 !important;
+  letter-spacing: -.035em;
+  line-height: 1.25;
+}
+.enrollment-banner-link {
+  display: inline-flex;
+  min-height: 44px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  padding: .65rem .9rem;
+  border: 1px solid var(--studio-navy);
+  color: #fffdfb;
+  background: var(--studio-navy);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .07em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.enrollment-banner-link:hover { border-color: var(--studio-accent-dark); color: #fffdfb; background: var(--studio-accent-dark); }
+.enrollment-banner-link:focus-visible { outline: 3px solid #b58f7d; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .enrollment-banner { width: calc(100% - 1.5rem); align-items: flex-start; flex-direction: column; gap: .9rem; margin-bottom: 2.5rem; }
+}
